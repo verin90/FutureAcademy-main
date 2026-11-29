@@ -16,7 +16,6 @@ const cookieOptions = { httpOnly: true, sameSite: 'lax', path: '/', secure: proc
 const text = (value) => typeof value === 'string' ? value.trim() : '';
 const emailValid = (email) => email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const passwordValid = (value) => typeof value === 'string' && value.length >= 8 && Buffer.byteLength(value) <= 72;
-const allowedApplications = ['consultation', 'course', 'event', 'career'];
 
 app.disable('x-powered-by');
 app.use('/api', express.json({ limit: '16kb' }), api);
@@ -82,28 +81,19 @@ api.get('/me', (req, res) => {
     res.json({ user: accountFor(req) ?? null });
 });
 
-api.get('/applications', (req, res) => {
-    const account = accountFor(req);
-    if (!account) return res.status(401).json({ error: 'Войдите, чтобы посмотреть заявки.' });
-    res.json(db.prepare('SELECT id, kind, subject, created_at FROM applications WHERE account_id = ? ORDER BY id DESC').all(account.id));
-});
-
 api.post('/applications', (req, res) => {
     const account = accountFor(req);
-    const kind = text(req.body?.kind);
-    const subject = text(req.body?.subject);
     const name = text(req.body?.name);
     const email = text(req.body?.email).toLowerCase();
     const phone = text(req.body?.phone);
     const digits = phone.replace(/\D/g, '').length;
-    if (!allowedApplications.includes(kind) || !subject || subject.length > 180 ||
-        name.length < 2 || name.length > 100 || !emailValid(email) ||
+    if (name.length < 2 || name.length > 100 || !emailValid(email) ||
         !/^[0-9+()\s-]{7,32}$/.test(phone) || digits < 7 || digits > 15) {
         return res.status(400).json({ error: 'Проверьте имя, телефон и email.' });
     }
     const result = db.prepare(`
-        INSERT INTO applications (account_id, kind, subject, name, email, phone) VALUES (?, ?, ?, ?, ?, ?)
-    `).run(account?.id ?? null, kind, subject, name, email, phone);
+        INSERT INTO applications (account_id, kind, subject, name, email, phone) VALUES (?, 'consultation', 'Заявка на консультацию', ?, ?, ?)
+    `).run(account?.id ?? null, name, email, phone);
     res.status(201).json({ id: result.lastInsertRowid });
 });
 
@@ -112,10 +102,6 @@ api.use((_req, res) => res.status(404).json({ error: 'Маршрут API не н
 const dist = join(__dirname, '..', 'frontend', 'vite-project', 'dist');
 if (existsSync(join(dist, 'index.html'))) {
     app.use(express.static(dist));
-    app.get('/{*path}', (req, res, next) => {
-        if (req.path.startsWith('/assets/') || /\.\w+$/.test(req.path)) return next();
-        res.sendFile(join(dist, 'index.html'));
-    });
 }
 
 app.use((error, _req, res, _next) => {
