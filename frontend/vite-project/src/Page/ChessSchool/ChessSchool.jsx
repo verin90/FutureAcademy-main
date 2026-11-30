@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { audiences, courses, levels, types } from '../../content';
-import { Breadcrumbs, Missing } from '../../Shared/Blocks';
+import { Missing } from '../../Shared/Blocks';
 
 const plans = [
     ['6 месяцев', '4 350 ₽'], ['12 месяцев', '3 900 ₽'], ['24 месяца', '3 500 ₽'],
@@ -9,12 +9,11 @@ const plans = [
 export default function Course() {
     const { id } = useParams();
     const course = courses.find((item) => item.id === id);
-    if (!course) return <Missing title="Курс не найден" to="/catalog" link="Все курсы" />;
+    if (!course) return <Missing title="Курс не найден" />;
     const chess = course.id === 'chess';
     const audience = audiences.find((group) => group.id === course.audience);
 
     return <div className="shell page-stack">
-        <Breadcrumbs items={ [['Все курсы', '/catalog'], [course.title]] } />
         <section className={`detail-hero ${chess ? 'chess-hero' : 'tone-' + course.color}`}>
             <div>
                 <p className="eyebrow">{types[course.type]} · {course.direction}</p><h1>{course.title}</h1><p>{course.intro}</p>

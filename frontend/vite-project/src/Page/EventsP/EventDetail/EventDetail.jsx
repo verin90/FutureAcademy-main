@@ -1,14 +1,13 @@
 import { useParams } from 'react-router-dom';
 import { events } from '../../../content';
-import { Breadcrumbs, Missing } from '../../../Shared/Blocks';
+import { Missing } from '../../../Shared/Blocks';
 
 export default function EventDetail() {
     const { id } = useParams();
     const event = events.find((item) => item.id === id);
-    if (!event) return <Missing title="Мероприятие не найдено" to="/events" link="Все мероприятия" />;
+    if (!event) return <Missing title="Мероприятие не найдено" />;
 
     return <div className="shell page-stack">
-        <Breadcrumbs items={ [['Мероприятия', '/events'], [event.title]] } />
         <section className={`detail-hero tone-${event.color}`}>
             <div><p className="eyebrow">{event.type}</p><h1>{event.title}</h1><p>{event.intro}</p>
                 <a className="action" href="#application">Оставить заявку</a>

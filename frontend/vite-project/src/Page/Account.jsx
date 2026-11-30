@@ -23,9 +23,9 @@ function AccountForm({ onSignIn, initialRegister }) {
     return <>
         <h2>{register ? 'Регистрация' : 'Вход'}</h2>
         <form className="application-fields" key={String(register)} onSubmit={submit}>
-            {register && <label>Имя<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>}
-            <label>Email<input name="email" type="email" autoComplete="username" required maxLength={254} /></label>
-            <label>Пароль<input name="password" type="password" required minLength={register ? 8 : undefined}
+            {register && <label>Имя<input name="name" autoComplete="name" /></label>}
+            <label>Email<input name="email" inputMode="email" autoComplete="username" /></label>
+            <label>Пароль<input name="password" type="password"
                 autoComplete={register ? 'new-password' : 'current-password'} /></label>
             {error && <p className="form-error" role="alert">{error}</p>}
             <button className="action" disabled={busy}>{register ? 'Зарегистрироваться' : 'Войти'}</button>

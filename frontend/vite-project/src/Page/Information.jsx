@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 import { careers, contacts } from '../content';
-import { Breadcrumbs } from '../Shared/Blocks';
 
 export function About() {
     return <div className="shell page-stack">
-        <Breadcrumbs items={ [['Об академии']] } />
         <section className="feature-strip tone-blue"><div><h1>Об академии</h1>
             <p>ХОД Future Academy объединяет программы обучения программированию, дизайну, робототехнике и шахматам.</p></div>
             <Link className="action" to="/catalog">Выбрать программу</Link>
@@ -18,7 +16,7 @@ export function About() {
 
 export function Contacts() {
     return <div className="shell page-stack">
-        <Breadcrumbs items={ [['Контакты']] } /><h1>Контакты</h1>
+        <h1>Контакты</h1>
         <section className="feature-strip tone-blue">
             <dl className="detail-facts">
                 <div><dt>Телефон</dt><dd><a href={`tel:${contacts.tel}`}>{contacts.phone}</a></dd></div>
@@ -32,7 +30,6 @@ export function Contacts() {
 
 export function Career() {
     return <div className="shell page-stack">
-        <Breadcrumbs items={ [['Карьера']] } />
         <section className="detail-hero chess-hero">
             <div><h1>Карьера в Future Academy</h1><p>Оставьте открытый отклик, если хотите участвовать в создании учебных программ или помогать студентам.</p>
                 <a className="action" href="#application">Оставить заявку</a></div>
@@ -47,7 +44,6 @@ export function Career() {
 
 export function Vacancies() {
     return <div className="shell page-stack">
-        <Breadcrumbs items={ [['Карьера', '/career'], ['Направления работы']] } />
         <h1>Направления работы</h1>
         <p>Выберите направление для открытого отклика. Наличие вакансий уточняется после обращения.</p>
         <div className="information-list">{careers.map((item) => <article key={item.id}>
