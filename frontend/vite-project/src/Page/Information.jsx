@@ -23,7 +23,7 @@ export function Contacts() {
                 <div><dt>Email</dt><dd><a href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
                 <div><dt>Адрес</dt><dd>{contacts.address}</dd></div>
             </dl>
-            <a className="secondary" href={`https://yandex.ru/maps/?text=${encodeURIComponent(contacts.address)}`}>Открыть на карте</a>
+            <span className="secondary display-control">Открыть на карте</span>
         </section>
     </div>;
 }

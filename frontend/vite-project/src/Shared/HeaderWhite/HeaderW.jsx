@@ -16,7 +16,7 @@ export default function HeaderW({ user }) {
                     {pages.map(([path, label]) => <NavLink key={path} to={path}>{label}</NavLink>)}
                 </nav>
                 <div className="header-actions">
-                    <a href={`tel:${contacts.tel}`}>{contacts.phone}</a>
+                    <span className="header-phone display-control">{contacts.phone}</span>
                     <NavLink to="/login">{user ? 'Аккаунт' : 'Войти'}</NavLink>
                 </div>
             </div>

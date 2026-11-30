@@ -39,7 +39,7 @@ h2 { font-size: clamp(19px, 2.4vw, 28px); letter-spacing: -.02em; }
 .academy-logo img, .footer-contact img { width: 84px; height: auto; }
 .header-links { flex: 1; justify-content: space-between; }
 .header-links nav, .header-actions { flex-wrap: wrap; column-gap: clamp(12px, 1.5vw, 22px); row-gap: 6px; }
-.header-links a { color: #f3f3fc; font-size: 14px; text-decoration: none; }
+.header-links a, .header-phone { color: #f3f3fc; font-size: 14px; text-decoration: none; }
 .header-links a[aria-current="page"], .header-links a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .academy-footer { margin-top: auto; background: var(--navy); color: #f6f7ff; padding-block: 40px; }
 .footer-grid { display: grid; grid-template-columns: 1.45fr repeat(4, 1fr); align-items: start; gap: 24px; }
@@ -57,6 +57,7 @@ h2 { font-size: clamp(19px, 2.4vw, 28px); letter-spacing: -.02em; }
 .action { background: var(--orange); }
 .action:hover { background: #ffb151; }
 .secondary { background: #fff; color: var(--navy); border-color: #7b87a3; }
+.display-control { cursor: pointer; }
 .secondary:hover { background: #f3f6fc; }
 .home-hero { color: #fff; background: #090e37 url('./assets/backgroundMain.jpg') center / cover no-repeat; }
 .home-hero-inner { display: grid; align-content: center; justify-items: start; gap: 16px; min-height: clamp(315px, 37vw, 535px); padding-block: 44px; }
@@ -106,14 +107,14 @@ h2 { font-size: clamp(19px, 2.4vw, 28px); letter-spacing: -.02em; }
 
 @media (max-width: 1080px) {
     .header-actions { justify-content: flex-end; }
-    .header-actions > a[href^="tel:"] { display: none; }
+    .header-actions > .header-phone { display: none; }
 }
 @media (max-width: 850px) {
     .header-inner { min-height: 64px; flex-wrap: wrap; gap: 8px; }
     .academy-header { position: static; }
     .header-links { flex: 0 0 100%; flex-wrap: wrap; gap: 8px 18px; }
     .header-actions { justify-content: start; }
-    .header-actions > a[href^="tel:"] { display: none; }
+    .header-actions > .header-phone { display: none; }
     .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
