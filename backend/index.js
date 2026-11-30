@@ -102,6 +102,10 @@ api.use((_req, res) => res.status(404).json({ error: 'Маршрут API не н
 const dist = join(__dirname, '..', 'frontend', 'vite-project', 'dist');
 if (existsSync(join(dist, 'index.html'))) {
     app.use(express.static(dist));
+    app.get('/{*path}', (req, res, next) => {
+        if (req.path.startsWith('/assets/') || /\.\w+$/.test(req.path)) return next();
+        res.sendFile(join(dist, 'index.html'));
+    });
 }
 
 app.use((error, _req, res, _next) => {
